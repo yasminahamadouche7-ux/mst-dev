@@ -1,0 +1,24 @@
+{
+  "name": "mst-dev-portfolio-server",
+  "version": "1.0.0",
+  "description": "Full-Stack Web Developer Portfolio & Client Orders Management Server for Mustapha (Mst)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "web-developer",
+    "orders-dashboard",
+    "mst-dev",
+    "express",
+    "rest-api"
+  ],
+  "author": "Mustapha (mustapha09dz1@gmail.com)",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
