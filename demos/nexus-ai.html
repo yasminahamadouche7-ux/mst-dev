@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus AI // Neural Telemetry &amp; Inference Platform (Demo)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { background: #070a12; min-height: 100vh; display: flex; flex-direction: column; }
+    .demo-wrapper { padding: 30px 20px; max-width: 1200px; margin: 0 auto; width: 100%; flex: 1; }
+    .ai-dashboard { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+    @media (max-width: 900px) { .ai-dashboard { grid-template-columns: 1fr; } }
+    .ai-sidebar { background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
+    .ai-main { background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+    .ai-chat-window { background: #07090e; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 10px; padding: 20px; height: 380px; overflow-y: auto; margin-bottom: 20px; }
+    .msg-bubble { margin-bottom: 14px; padding: 12px 16px; border-radius: 10px; max-width: 85%; font-size: 0.95rem; line-height: 1.6; }
+    .msg-user { background: var(--accent-gradient); color: #fff; margin-left: auto; text-align: right; }
+    .msg-ai { background: #172033; border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; }
+    .metric-pill { display: flex; justify-content: space-between; padding: 10px 14px; background: #090d16; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="demo-topbar">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <a href="../index.html" class="demo-back-btn"><i class="fas fa-arrow-left"></i> Back to Mst Portfolio</a>
+      <div style="font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:#38bdf8;"><i class="fas fa-brain"></i> NEXUS AI</span>
+        <span class="status-badge" style="margin:0;padding:2px 10px;font-size:0.75rem;">● Live Cluster</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-secondary btn-sm" onclick="alert('Cluster Status: 100% Operational across 18 Global Edge Regions.');">
+        <i class="fas fa-heartbeat" style="color:#10b981;"></i> Health: 99.99%
+      </button>
+    </div>
+  </header>
+
+  <main class="demo-wrapper">
+    <div class="ai-dashboard">
+      <!-- Sidebar -->
+      <aside class="ai-sidebar">
+        <h3 style="font-size:1.05rem;margin-bottom:16px;color:#fff;">Neural Cluster Metrics</h3>
+        <div class="metric-pill">
+          <span style="color:#94a3b8;">Inference Speed</span>
+          <span style="color:#10b981;font-weight:bold;">12.4ms / token</span>
+        </div>
+        <div class="metric-pill">
+          <span style="color:#94a3b8;">Active Model</span>
+          <span style="color:#38bdf8;font-weight:bold;">Nexus-GPT-4v</span>
+        </div>
+        <div class="metric-pill">
+          <span style="color:#94a3b8;">Throughput</span>
+          <span style="color:#f59e0b;font-weight:bold;">1.42M ops/s</span>
+        </div>
+        <div class="metric-pill">
+          <span style="color:#94a3b8;">Security Tier</span>
+          <span style="color:#a855f7;font-weight:bold;">Zero-Trust E2E</span>
+        </div>
+
+        <h4 style="font-size:0.9rem;margin:20px 0 10px;color:#94a3b8;">Quick Analysis Presets:</h4>
+        <button class="btn btn-secondary btn-sm preset-btn" data-text="Analyze website security and prevent SQL injection" style="width:100%;margin-bottom:8px;text-align:left;">
+          🛡️ Security Audit
+        </button>
+        <button class="btn btn-secondary btn-sm preset-btn" data-text="Generate high performance React Hook with caching" style="width:100%;margin-bottom:8px;text-align:left;">
+          ⚡ React Hook Generator
+        </button>
+        <button class="btn btn-secondary btn-sm preset-btn" data-text="Optimize database indexes for 50M records" style="width:100%;text-align:left;">
+          🚀 DB Query Tuning
+        </button>
+      </aside>
+
+      <!-- Main Chat Console -->
+      <section class="ai-main">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:1.4rem;font-weight:800;color:#fff;">AI Inference &amp; Code Engine</h2>
+            <p style="color:#94a3b8;font-size:0.88rem;">Powered by Mst's distributed WebSocket architecture.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="clear-chat-btn"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+
+        <div class="ai-chat-window" id="chat-window">
+          <div class="msg-bubble msg-ai">
+            🤖 <strong>Nexus AI Core:</strong> Connected to real-time cluster. Send any prompt or code query below to watch the stream inference in action!
+          </div>
+        </div>
+
+        <form id="chat-form" style="display:flex;gap:12px;">
+          <input type="text" id="chat-input" class="form-control" placeholder="Ask Nexus AI to analyze architecture, write code, or optimize..." required>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">
+            <i class="fas fa-paper-plane"></i> Dispatch
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatWindow = document.getElementById('chat-window');
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chatInput.value = btn.getAttribute('data-text');
+        chatForm.dispatchEvent(new Event('submit'));
+      });
+    });
+
+    document.getElementById('clear-chat-btn').addEventListener('click', () => {
+      chatWindow.innerHTML = `
+        <div class="msg-bubble msg-ai">
+          🤖 <strong>Nexus AI Core:</strong> Memory buffer purged. Ready for fresh prompt stream!
+        </div>
+      `;
+    });
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prompt = chatInput.value.trim();
+      if (!prompt) return;
+
+      // Add user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg-bubble msg-user';
+      userMsg.textContent = prompt;
+      chatWindow.appendChild(userMsg);
+      chatInput.value = '';
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      // Add AI thinking bubble
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'msg-bubble msg-ai';
+      aiMsg.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing Neural Weights (14.2ms)...`;
+      chatWindow.appendChild(aiMsg);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      // Generate responses
+      const responses = {
+        'Analyze website security and prevent SQL injection': `🛡️ [Security Audit Report: PASSED]
+• Detected 0 vulnerable raw queries.
+• Parameterized Queries verified across all Prisma / PostgreSQL routes.
+• CSRF &amp; Rate-Limiting tokens enforced on API gateway!`,
+        'Generate high performance React Hook with caching': `import { useState, useEffect, useRef } from 'react';
+
+export function useCachedFetch(url) {
+  const cache = useRef(new Map());
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    if (cache.current.has(url)) {
+      setData(cache.current.get(url));
+      return;
+    }
+    fetch(url).then(r => r.json()).then(res => {
+      cache.current.set(url, res);
+      setData(res);
+    });
+  }, [url]);
+
+  return data;
+}`,
+        'Optimize database indexes for 50M records': `🚀 [DB Optimization Results]
+• Applied BRIN index on timestamp partitions.
+• Added B-Tree composite index on (tenant_id, created_at DESC).
+• Result: Query execution dropped from 3,840ms to 2.1ms! 🔥`
+      };
+
+      const result = responses[prompt] || `✨ [Neural Engine Response for: "${prompt}"]
+• Confidence Score: 99.7%
+• Execution Time: 8.4ms
+• Output: Successfully generated full response with verified telemetry data!`;
+
+      setTimeout(() => {
+        aiMsg.textContent = '';
+        let i = 0;
+        const timer = setInterval(() => {
+          aiMsg.textContent += result.charAt(i);
+          i++;
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+          if (i >= result.length) clearInterval(timer);
+        }, 12);
+      }, 500);
+    });
+  </script>
+</body>
+</html>

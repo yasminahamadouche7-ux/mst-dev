@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudFlow SaaS DZ // منصة أتمتة العمل وإدارة الفرق السحابية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg: #090d16;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(9, 13, 22, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(59, 130, 246, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; }
+    .back-btn:hover { background: var(--primary); }
+    .btn-blue { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-blue:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 20px 60px; background: radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.2), transparent 70%); }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .pricing-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 35px 25px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+    .pricing-card.popular { border-color: var(--primary); box-shadow: 0 0 35px rgba(59, 130, 246, 0.25); position: relative; }
+    .price-val { font-size: 2.3rem; font-weight: 900; color: #fff; margin: 15px 0; }
+    .plan-feats { list-style: none; margin-bottom: 25px; text-align: right; }
+    .plan-feats li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--muted); font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+    .plan-feats li i { color: var(--primary); }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;color:#fff;"><i class="fas fa-cloud" style="color:var(--primary);"></i> CLOUDFLOW DZ</div>
+    <a href="#pricing" class="btn-blue"><i class="fas fa-bolt"></i> ابدأ تجربة مجانية</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:30px;color:#93c5fd;font-weight:800;font-size:0.88rem;margin-bottom:15px;">
+        ⚡ منصة سحابية رائدة لأتمتة المهام وإدارة الشركات في الجزائر
+      </span>
+      <h1>تحكم في عمليات شركتك<br>وذكاء فريقك من مكان واحد</h1>
+      <p>ربط قواعد البيانات، إدارة الفواتير والطلبات، ولوحات تحكم تفاعلية مع دعم الدفع عبر بريدي موب والبطاقة الذهبية.</p>
+      <a href="#pricing" class="btn-blue"><i class="fas fa-arrow-down"></i> استعرض باقات الاشتراك بالدينار</a>
+    </div>
+  </section>
+
+  <!-- Pricing Section with Algerian Dinar Prices -->
+  <section class="container" id="pricing">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.4rem;font-weight:800;color:#fff;margin-bottom:8px;">باقات الاشتراك بالدينار الجزائري (دج)</h2>
+      <p style="color:var(--muted);">اشتراك شهري أو سنوي بدون أي التزام طويل الأمد.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Plan 1 -->
+      <div class="pricing-card">
+        <div>
+          <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">باقة المبتدئين (Starter)</h3>
+          <div class="price-val">2,900 دج<small style="font-size:0.85rem;color:var(--muted);font-weight:normal;">/شهر</small></div>
+          <ul class="plan-feats">
+            <li><i class="fas fa-check"></i> حتى 5 مستخدمين في الفريق</li>
+            <li><i class="fas fa-check"></i> لوحة تحكم أساسية لإدارة المهام</li>
+            <li><i class="fas fa-check"></i> 10GB مساحة تخزين سحابية</li>
+            <li><i class="fas fa-check"></i> دعم فني عبر البريد الإلكتروني</li>
+          </ul>
+        </div>
+        <button class="btn-blue" style="width:100%;justify-content:center;" onclick="subSaaS('باقة المبتدئين', '2,900 دج/شهر')">تجربة مجانية 14 يوم</button>
+      </div>
+
+      <!-- Plan 2 -->
+      <div class="pricing-card popular">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:20px;">الأكثر استخداماً للشركات 🔥</div>
+        <div>
+          <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">باقة الشركات (Pro Business)</h3>
+          <div class="price-val" style="color:#60a5fa;">6,500 دج<small style="font-size:0.85rem;color:var(--muted);font-weight:normal;">/شهر</small></div>
+          <ul class="plan-feats">
+            <li><i class="fas fa-check"></i> مستخدمين غير محدودين</li>
+            <li><i class="fas fa-check"></i> أتمتة كاملة للواتساب والإيميل</li>
+            <li><i class="fas fa-check"></i> 100GB مساحة سحابية مشفرة</li>
+            <li><i class="fas fa-check"></i> دعم فني VIP عبر الواتساب 24/7</li>
+          </ul>
+        </div>
+        <button class="btn-blue" style="width:100%;justify-content:center;" onclick="subSaaS('باقة الشركات Pro', '6,500 دج/شهر')">اشترك بالباقة الاحترافية</button>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="pricing-card">
+        <div>
+          <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">باقة المؤسسات (Enterprise)</h3>
+          <div class="price-val">14,000 دج<small style="font-size:0.85rem;color:var(--muted);font-weight:normal;">/شهر</small></div>
+          <ul class="plan-feats">
+            <li><i class="fas fa-check"></i> سيرفر سحابي مخصص ومستقل</li>
+            <li><i class="fas fa-check"></i> ربط بريدي موب والدفع الإلكتروني</li>
+            <li><i class="fas fa-check"></i> تدريب كامل لموظفي الشركة</li>
+            <li><i class="fas fa-check"></i> ترخيص مدى الحياة وتخصيص كامل</li>
+          </ul>
+        </div>
+        <button class="btn-blue" style="width:100%;justify-content:center;" onclick="subSaaS('باقة المؤسسات Enterprise', '14,000 دج/شهر')">طلب استشارة مخصصة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 CloudFlow SaaS DZ &bull; نموذج منصة سحابية تجريبية تم تطويرها بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-cloud" style="color:#60a5fa;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function subSaaS(name, price) {
+      showToast(`⚡ تم اختيار ${name} (${price})! جارٍ نقلك للتسجيل عبر الواتساب...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/213779362580?text=${encodeURIComponent('السلام عليكم، أريد الاشتراك في منصة CloudFlow في باقة: ' + name + ' بسعر ' + price)}`, '_blank');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

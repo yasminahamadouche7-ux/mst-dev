@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artisan Roast Coffee DZ // مقهى ومحمصة القهوة المختصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --bg: #0c0a09;
+      --card: #1c1917;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(12, 10, 9, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(217, 119, 6, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; }
+    .back-btn:hover { background: var(--primary); }
+    .btn-coffee { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-coffee:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 20px 60px; background: linear-gradient(rgba(12, 10, 9, 0.75), rgba(12, 10, 9, 0.95)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+    .coffee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .coffee-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: transform 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .coffee-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .coffee-img { width: 100%; height: 220px; object-fit: cover; }
+    .coffee-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;color:#fff;" class="serif"><i class="fas fa-mug-hot" style="color:var(--primary);"></i> ARTISAN ROAST DZ</div>
+    <a href="#beans" class="btn-coffee"><i class="fas fa-bag-shopping"></i> اطلب حبوب القهوة</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(217,119,6,0.15);border:1px solid rgba(217,119,6,0.3);border-radius:30px;color:#fcd34d;font-weight:800;font-size:0.88rem;margin-bottom:15px;">
+        ☕ محمص ومقهى القهوة المختصة الحرفية في الجزائر
+      </span>
+      <h1>نكهات أصيلة وشغف بالقهوة<br>محمصة بأعلى دقة</h1>
+      <p>محاصيل قهوة إثيوبية، كولومبية وبرازيلية مختصة 100% مع حلويات فرنسية طازجة يومياً.</p>
+      <a href="#beans" class="btn-coffee"><i class="fas fa-coffee-bean"></i> استكشف قائمة القهوة والمشروبات</a>
+    </div>
+  </section>
+
+  <!-- Beans Section with Algerian Dinar Prices -->
+  <section class="container" id="beans">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.4rem;font-weight:800;color:#fff;margin-bottom:8px;">قائمة المحاصيل والأسعار بالدينار (دج)</h2>
+      <p style="color:var(--muted);">توصيل فوري للحبوب المحمصة أو المشروبات لجميع المكاتب والمنازل.</p>
+    </div>
+
+    <div class="coffee-grid">
+      <!-- Item 1: Ethiopian Yirgacheffe -->
+      <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80" alt="قهوة إثيوبية" class="coffee-img">
+        <div class="coffee-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.2rem;font-weight:800;color:#fff;">إثيوبيا ييرغاتشيف (250g)</h3>
+              <span style="color:var(--primary);font-size:1.2rem;font-weight:900;">1,400 دج</span>
+            </div>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:15px;">إيحاءات زهرية، خوخ وفواكه حمضية مع قوام ناعم ومثالي لـ V60 والفلتر.</p>
+          </div>
+          <button class="btn-coffee" style="width:100%;justify-content:center;" onclick="orderCoffee('إثيوبيا ييرغاتشيف 250g', '1,400 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الكيس الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 2: Flat White Specialty -->
+      <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80" alt="فلات وايت" class="coffee-img">
+        <div class="coffee-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.2rem;font-weight:800;color:#fff;">فلات وايت سبيشلتي (كوب)</h3>
+              <span style="color:var(--primary);font-size:1.2rem;font-weight:900;">450 دج</span>
+            </div>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:15px;">دبل شوت إسبريسو مع حليب مبخر مخملي ورسم لاتي آرت احترافي.</p>
+          </div>
+          <button class="btn-coffee" style="width:100%;justify-content:center;" onclick="orderCoffee('فلات وايت سبيشلتي', '450 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الكوب الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Item 3: Colombia Geisha -->
+      <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=700&q=80" alt="كولومبيا غيشا" class="coffee-img">
+        <div class="coffee-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.2rem;font-weight:800;color:#fff;">كولومبيا غيشا VIP (250g)</h3>
+              <span style="color:var(--primary);font-size:1.2rem;font-weight:900;">2,200 دج</span>
+            </div>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:15px;">محصول نادر وحصري بنكهة الياسمين، العسل والبرغموت لعشاق التميز.</p>
+          </div>
+          <button class="btn-coffee" style="width:100%;justify-content:center;" onclick="orderCoffee('كولومبيا غيشا VIP', '2,200 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الكيس الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 Artisan Roast Coffee DZ &bull; نموذج موقع مقهى تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-coffee" style="color:var(--primary);font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function orderCoffee(name, price) {
+      showToast(`☕ تمت إضافة "${name}" (${price}) للطلب بنجاح!`);
+    }
+  </script>
+</body>
+</html>

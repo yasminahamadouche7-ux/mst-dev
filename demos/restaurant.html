@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Gourmet // مطعم ولاونج فاخر (عصري)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #d4af37;
+      --primary-hover: #b89326;
+      --bg-dark: #0b0e14;
+      --bg-card: #141824;
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background-color: var(--bg-dark); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    .serif { font-family: 'Playfair Display', serif; }
+    
+    /* Top Bar */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(11, 14, 20, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 30px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+    .back-btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+    .btn-gold { background: linear-gradient(135deg, #d4af37 0%, #aa8010 100%); color: #000; padding: 10px 24px; border-radius: 30px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
+
+    /* Hero */
+    .hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 60px; background: linear-gradient(rgba(11, 14, 20, 0.75), rgba(11, 14, 20, 0.95)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .hero-tag { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: 800; margin-bottom: 15px; display: inline-block; background: rgba(212, 175, 55, 0.1); padding: 4px 14px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.3); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 20px; font-weight: 900; color: #fff; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--text-muted); font-size: 1.15rem; }
+
+    /* Menu Section */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 2.6rem; color: #fff; margin-bottom: 8px; font-weight: 800; }
+    .section-title p { color: var(--text-muted); font-size: 1rem; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .menu-card { background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .menu-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .menu-img { width: 100%; height: 210px; object-fit: cover; }
+    .menu-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .menu-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .menu-title { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .menu-price { color: var(--primary); font-size: 1.25rem; font-weight: 900; }
+    .menu-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+
+    /* Reservation */
+    .reservation-box { background: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 20px; padding: 45px 35px; max-width: 800px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+    @media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-control { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #fff; font-family: inherit; }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.4rem;font-weight:800;color:#fff;" class="serif">LE GOURMET DZ</div>
+    <a href="#reserve" class="btn-gold"><i class="fas fa-utensils"></i> حجز طاولة الآن</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">مطعم راقي وأطباق عالمية في الجزائر</span>
+      <h1>تجربة طهي استثنائية<br>بأرقى المعايير</h1>
+      <p>أطباق لحوم طازجة، مأكولات بحرية فاخرة، وحلويات مميزة في أجواء هادئة وأنيقة تليق بكم وبضيوفكم.</p>
+      <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+        <a href="#menu" class="btn-gold"><i class="fas fa-book-open"></i> استعراض المنيو بالأسعار</a>
+        <a href="#reserve" class="back-btn" style="padding:10px 24px;">حجز فوري لطاولة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section with Algerian Dinar Prices -->
+  <section class="container" id="menu">
+    <div class="section-title">
+      <h2>قائمة الطعام والأسعار بالدينار (دج)</h2>
+      <p>أطباق شيف عالمية محضرة بأجود المكونات الطازجة يومياً.</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Dish 1 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="ستيك ريب آي أنغوس" class="menu-img">
+        <div class="menu-body">
+          <div>
+            <div class="menu-header">
+              <h3 class="menu-title">ستيك أنغوس ريب آي فاخر</h3>
+              <span class="menu-price">3,200 دج</span>
+            </div>
+            <p class="menu-desc">شريحة لحم بقر معتقة ومشوية على الفحم مع بطاطا بيوريه بالكمأة وصلصة الروزماري الفرنسية.</p>
+          </div>
+          <button class="btn-gold" style="width:100%;padding:10px 0;" onclick="orderItem('ستيك أنغوس ريب آي', '3,200 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الوجبة أونلاين
+          </button>
+        </div>
+      </div>
+
+      <!-- Dish 2 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80" alt="باستا ثمار البحر" class="menu-img">
+        <div class="menu-body">
+          <div>
+            <div class="menu-header">
+              <h3 class="menu-title">باستا ثمار البحر الملكية</h3>
+              <span class="menu-price">2,400 دج</span>
+            </div>
+            <p class="menu-desc">معكرونة إيطالية طازجة مع الجمبري الملكي، بلح البحر، صلصة الكريمة الإيطالية والأعشاب.</p>
+          </div>
+          <button class="btn-gold" style="width:100%;padding:10px 0;" onclick="orderItem('باستا ثمار البحر', '2,400 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الوجبة أونلاين
+          </button>
+        </div>
+      </div>
+
+      <!-- Dish 3 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="سلطة بوراتا إيطالية" class="menu-img">
+        <div class="menu-body">
+          <div>
+            <div class="menu-header">
+              <h3 class="menu-title">سلطة البوراتا وجبن الموزاريلا</h3>
+              <span class="menu-price">1,600 دج</span>
+            </div>
+            <p class="menu-desc">جبن بوراتا كريمي طازج مع طماطم كرزية عضوية، صوص البيستو بالريحان وزيت الزيتون البكر.</p>
+          </div>
+          <button class="btn-gold" style="width:100%;padding:10px 0;" onclick="orderItem('سلطة البوراتا', '1,600 دج')">
+            <i class="fas fa-cart-plus"></i> طلب الوجبة أونلاين
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section class="container" id="reserve" style="padding-top:0;">
+    <div class="reservation-box">
+      <div style="text-align:center;">
+        <span class="hero-tag">حجز فوري ومؤكد</span>
+        <h2 style="font-size:2.2rem;color:#fff;margin-bottom:6px;">احجز طاولتك أونلاين</h2>
+        <p style="color:var(--text-muted);">نضمن لك أفضل طاولة مجهزة بالكامل عند وصولك.</p>
+      </div>
+
+      <form id="reserve-form">
+        <div class="form-grid">
+          <div>
+            <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">الاسم الكامل</label>
+            <input type="text" class="form-control" placeholder="مثلاً: كريم بلعيدي" required>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">رقم الهاتف / الواتساب</label>
+            <input type="tel" class="form-control" placeholder="0779362580" required>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">تاريخ الحجز</label>
+            <input type="date" class="form-control" required>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">عدد الأفراد</label>
+            <select class="form-control">
+              <option>شخصين (طاولة ثنائية رومانسية)</option>
+              <option>4 أشخاص (طاولة عائلية)</option>
+              <option>6+ أشخاص (صالة كبار الشخصيات VIP)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%;margin-top:25px;padding:14px;font-size:1.1rem;justify-content:center;">
+          <i class="fas fa-check-circle"></i> تأكيد الحجز الفوري
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 مطعم Le Gourmet Restaurant &bull; نموذج موقع تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-bell" style="color:#d4af37;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function orderItem(name, price) {
+      showToast(`تمت إضافة "${name}" (${price}) لسلة الطلبات بنجاح!`);
+    }
+
+    document.getElementById('reserve-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('🎉 تم تأكيد حجز الطاولة بنجاح! سنتصل بك للتأكيد.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

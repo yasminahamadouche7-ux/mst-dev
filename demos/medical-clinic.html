@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare Clinic DZ // عيادة طبية وجراحة الأسنان الحديثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-hover: #047857;
+      --bg: #091018;
+      --card: #101c2b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(9, 16, 24, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(5, 150, 105, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; }
+    .back-btn:hover { background: var(--primary); }
+    .btn-green { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-green:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(5, 150, 105, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 20px 60px; background: linear-gradient(rgba(9, 16, 24, 0.75), rgba(9, 16, 24, 0.95)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+
+    /* Services */
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .service-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 28px; transition: transform 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .service-icon { width: 52px; height: 52px; border-radius: 10px; background: rgba(5, 150, 105, 0.15); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+
+    /* Appointment Box */
+    .appt-box { background: var(--card); border: 1px solid rgba(5, 150, 105, 0.3); border-radius: 18px; padding: 45px 35px; max-width: 780px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+    @media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-control { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #fff; font-family: inherit; }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;color:#fff;"><i class="fas fa-user-doctor" style="color:#34d399;"></i> MEDICARE CLINIC DZ</div>
+    <a href="#appointment" class="btn-green"><i class="fas fa-calendar-check"></i> حجز موعد فحص</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(5,150,105,0.15);border:1px solid rgba(5,150,105,0.3);border-radius:30px;color:#34d399;font-weight:800;font-size:0.88rem;margin-bottom:15px;">
+        🩺 رعاية طبية متكاملة وأطباء أخصائيين في الجزائر
+      </span>
+      <h1>صحتك أمانة بين أيدينا<br>بأحدث التقنيات الطبية</h1>
+      <p>فحوصات دقيقة، طب وجراحة الأسنان، طب عام، واستشارات متخصصة مع نظام حجز إلكتروني منظم بدون انتظار.</p>
+      <a href="#appointment" class="btn-green"><i class="fas fa-clock"></i> حجز موعد طبي فوري</a>
+    </div>
+  </section>
+
+  <!-- Services & Consultation Fees in Algerian Dinar -->
+  <section class="container" id="services">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.4rem;font-weight:800;color:#fff;margin-bottom:8px;">التخصصات الطبية ورسوم الفحص بالدينار (دج)</h2>
+      <p style="color:var(--muted);">أسعار استشارات شفافة مع نخبة من أفضل الأطباء والمختصين.</p>
+    </div>
+
+    <div class="service-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-tooth"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">طب وجراحة الأسنان</h3>
+            <span style="color:#34d399;font-weight:900;font-size:1.2rem;">2,500 دج</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">تبييض الأسنان بالليزر، تقويم الأسنان، حشو وعلاج العصب بأحدث الأجهزة الخالية من الألم.</p>
+        </div>
+        <button class="btn-green" style="width:100%;justify-content:center;" onclick="selectService('طب وجراحة الأسنان', '2,500 دج')">حجز موعد أسنان</button>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-heart-pulse"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">أمراض القلب والشرايين</h3>
+            <span style="color:#34d399;font-weight:900;font-size:1.2rem;">3,500 دج</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">تخطيط القلب ECG، فحص الإيكوغرافية الصوتية، ومتابعة ضغط الدم وصحة القلب والشرايين.</p>
+        </div>
+        <button class="btn-green" style="width:100%;justify-content:center;" onclick="selectService('أمراض القلب والشرايين', '3,500 دج')">حجز موعد قلب</button>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">الطب العام والفحوصات</h3>
+            <span style="color:#34d399;font-weight:900;font-size:1.2rem;">1,800 دج</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">استشارات طبية شاملة لجميع الأعمار، متابعة الأمراض المزمنة والفحوصات الدورية.</p>
+        </div>
+        <button class="btn-green" style="width:100%;justify-content:center;" onclick="selectService('الطب العام والفحوصات', '1,800 دج')">حجز فحص عام</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Section -->
+  <section class="container" id="appointment" style="padding-top:0;">
+    <div class="appt-box">
+      <div style="text-align:center;">
+        <h2 style="font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:6px;">احجز موعدك الطبي الآن</h2>
+        <p style="color:var(--muted);">تأكيد فوري بالرسالة النصية والواتساب بدون أي انتظار.</p>
+      </div>
+
+      <form id="appt-form">
+        <div class="form-grid">
+          <div>
+            <label style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px;">اسم المريض الكامل</label>
+            <input type="text" class="form-control" placeholder="مثلاً: ياسمين عمراني" required>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px;">رقم الهاتف / الواتساب</label>
+            <input type="tel" class="form-control" placeholder="0779362580" required>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px;">التخصص المطلوب</label>
+            <select id="appt-specialty" class="form-control">
+              <option>طب وجراحة الأسنان (2,500 دج)</option>
+              <option>أمراض القلب والشرايين (3,500 دج)</option>
+              <option>الطب العام والفحوصات (1,800 دج)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px;">تاريخ الموعد المفضل</label>
+            <input type="date" class="form-control" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-green" style="width:100%;margin-top:25px;padding:14px;font-size:1.1rem;justify-content:center;">
+          <i class="fas fa-calendar-check"></i> تأكيد حجز الموعد الطبي
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 MediCare Clinic DZ &bull; نموذج موقع عيادة طبية تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-check-circle" style="color:#34d399;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function selectService(name, price) {
+      const apptSec = document.getElementById('appointment');
+      if (apptSec) apptSec.scrollIntoView({ behavior: 'smooth' });
+      showToast(`تم اختيار تخصص ${name} (${price})! يرجى ملء بيانات الموعد.`);
+    }
+
+    document.getElementById('appt-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('🩺 تم حجز موعدك الطبي بنجاح! سيتصل بك فريق الاستقبال للتأكيد.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

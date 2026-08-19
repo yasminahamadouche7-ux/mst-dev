@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonic Stream // Interactive Audio Workstation &amp; Synth (Demo)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { background: #07090e; min-height: 100vh; display: flex; flex-direction: column; }
+    .synth-container { max-width: 1000px; margin: 30px auto; padding: 0 20px; width: 100%; flex: 1; }
+    .synth-deck { background: #0f1523; border: 1px solid rgba(217, 70, 239, 0.3); border-radius: 16px; padding: 30px; box-shadow: 0 0 35px rgba(217, 70, 239, 0.15); }
+    .waveform-canvas { width: 100%; height: 160px; background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 24px; }
+    .keys-rack { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    .synth-key { padding: 25px 18px; background: #1a2236; border: 2px solid #2d3748; border-radius: 10px; color: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.1s ease; }
+    .synth-key:active, .synth-key.active { background: var(--accent-gradient-2); transform: translateY(4px); box-shadow: 0 0 20px rgba(236, 72, 153, 0.6); }
+    .drum-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .drum-pad { padding: 20px; background: #161e30; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #fff; font-weight: bold; cursor: pointer; text-align: center; }
+    .drum-pad:active { background: #06b6d4; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="demo-topbar">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <a href="../index.html" class="demo-back-btn"><i class="fas fa-arrow-left"></i> Back to Mst Portfolio</a>
+      <div style="font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:#ec4899;"><i class="fas fa-wave-square"></i> SONIC STREAM AUDIO LAB</span>
+      </div>
+    </div>
+    <div>
+      <span class="status-badge" style="background:rgba(236, 72, 153, 0.15);border-color:#ec4899;color:#ec4899;">
+        ● Web Audio Core Ready
+      </span>
+    </div>
+  </header>
+
+  <main class="synth-container">
+    <div class="synth-deck">
+      <h1 style="font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:8px;">Polyphonic Live Synthesizer</h1>
+      <p style="color:#94a3b8;font-size:0.92rem;margin-bottom:20px;">Play notes or trigger beat pads to synthesize real-time frequency audio waves.</p>
+
+      <!-- Realtime Canvas Visualizer -->
+      <canvas class="waveform-canvas" id="audio-canvas"></canvas>
+
+      <!-- Drum Pads -->
+      <h3 style="font-size:1rem;color:#fff;margin-bottom:10px;">Electronic Percussion Pads:</h3>
+      <div class="drum-pads">
+        <button class="drum-pad" data-type="kick">🥁 Cyber Kick (60Hz)</button>
+        <button class="drum-pad" data-type="snare">💥 Snare Hit (220Hz)</button>
+        <button class="drum-pad" data-type="hihat">⚡ Hi-Hat (800Hz)</button>
+        <button class="drum-pad" data-type="laser">🔫 Sci-Fi Laser (1200Hz)</button>
+      </div>
+
+      <!-- Synthesizer Piano Keyboard -->
+      <h3 style="font-size:1rem;color:#fff;margin-bottom:10px;">Synthesizer Keybed:</h3>
+      <div class="keys-rack">
+        <button class="synth-key" data-freq="261.63">C4</button>
+        <button class="synth-key" data-freq="277.18" style="background:#0b0f19;">C#4</button>
+        <button class="synth-key" data-freq="293.66">D4</button>
+        <button class="synth-key" data-freq="311.13" style="background:#0b0f19;">D#4</button>
+        <button class="synth-key" data-freq="329.63">E4</button>
+        <button class="synth-key" data-freq="349.23">F4</button>
+        <button class="synth-key" data-freq="369.99" style="background:#0b0f19;">F#4</button>
+        <button class="synth-key" data-freq="392.00">G4</button>
+        <button class="synth-key" data-freq="415.30" style="background:#0b0f19;">G#4</button>
+        <button class="synth-key" data-freq="440.00">A4</button>
+        <button class="synth-key" data-freq="466.16" style="background:#0b0f19;">A#4</button>
+        <button class="synth-key" data-freq="493.88">B4</button>
+        <button class="synth-key" data-freq="523.25" style="background:var(--accent);">C5</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    // Audio Visualizer Canvas
+    const canvas = document.getElementById('audio-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = 160;
+
+    let bars = Array(32).fill(10);
+
+    function drawWave() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const barWidth = canvas.width / bars.length;
+
+      for (let i = 0; i < bars.length; i++) {
+        bars[i] *= 0.94; // Decay
+        const h = Math.max(bars[i], 4);
+        const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+        grad.addColorStop(0, '#ec4899');
+        grad.addColorStop(1, '#06b6d4');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(i * barWidth + 3, canvas.height - h, barWidth - 6, h);
+      }
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    function triggerVisual(freq) {
+      const idx = Math.floor(Math.random() * bars.length);
+      bars[idx] = Math.min(140, (freq / 4) + 50);
+      if (bars[idx + 1]) bars[idx + 1] = bars[idx] * 0.7;
+      if (bars[idx - 1]) bars[idx - 1] = bars[idx] * 0.7;
+    }
+
+    function playSynth(freq, type = 'sawtooth', dur = 0.4) {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+      triggerVisual(freq);
+    }
+
+    document.querySelectorAll('.synth-key').forEach(k => {
+      k.addEventListener('click', () => {
+        const f = parseFloat(k.getAttribute('data-freq'));
+        playSynth(f, 'sawtooth', 0.5);
+      });
+    });
+
+    document.querySelectorAll('.drum-pad').forEach(p => {
+      p.addEventListener('click', () => {
+        const type = p.getAttribute('data-type');
+        if (type === 'kick') playSynth(60, 'sine', 0.3);
+        else if (type === 'snare') playSynth(220, 'triangle', 0.25);
+        else if (type === 'hihat') playSynth(800, 'square', 0.1);
+        else if (type === 'laser') playSynth(1200, 'sawtooth', 0.2);
+      });
+    });
+  </script>
+</body>
+</html>

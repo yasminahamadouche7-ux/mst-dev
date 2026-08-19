@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p2-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="380" rx="16" fill="url(#p2-bg)"/>
+  
+  <!-- Top Nav Header -->
+  <rect width="600" height="50" fill="#27272a"/>
+  <circle cx="35" cy="25" r="12" fill="url(#gold-grad)"/>
+  <text x="55" y="30" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14">VELOX STORE</text>
+  <rect x="180" y="15" width="240" height="22" rx="11" fill="#18181b"/>
+  <text x="200" y="30" fill="#71717a" font-family="sans-serif" font-size="11">Search luxury tech & accessories...</text>
+  <circle cx="550" cy="25" r="10" fill="#3f3f46"/>
+  <circle cx="520" cy="25" r="10" fill="#3f3f46"/>
+
+  <!-- Hero Banner in Store -->
+  <rect x="30" y="70" width="540" height="120" rx="12" fill="#27272a" stroke="rgba(245, 158, 11, 0.2)"/>
+  <text x="55" y="110" fill="#f59e0b" font-family="sans-serif" font-size="12" font-weight="bold">NEW RELEASES 2026</text>
+  <text x="55" y="140" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="800">Ultra-Light Mechanical Keeb</text>
+  <rect x="55" y="155" width="90" height="24" rx="6" fill="url(#gold-grad)"/>
+  <text x="70" y="171" fill="#000" font-family="sans-serif" font-size="10" font-weight="bold">BUY NOW</text>
+
+  <!-- Store Product Grid -->
+  <g transform="translate(30, 210)">
+    <!-- Product 1 -->
+    <rect width="165" height="145" rx="10" fill="#27272a"/>
+    <rect x="12" y="12" width="141" height="75" rx="8" fill="#18181b"/>
+    <circle cx="82" cy="50" r="22" fill="#38bdf8" opacity="0.8"/>
+    <text x="12" y="105" fill="#f4f4f5" font-family="sans-serif" font-size="12" font-weight="bold">Wireless Studio Pro</text>
+    <text x="12" y="125" fill="#f59e0b" font-family="sans-serif" font-size="13" font-weight="bold">$299.00</text>
+    <rect x="115" y="110" width="38" height="22" rx="6" fill="#3f3f46"/>
+    <text x="122" y="125" fill="#fff" font-size="14">+</text>
+  </g>
+
+  <g transform="translate(215, 210)">
+    <!-- Product 2 -->
+    <rect width="170" height="145" rx="10" fill="#27272a"/>
+    <rect x="12" y="12" width="146" height="75" rx="8" fill="#18181b"/>
+    <circle cx="85" cy="50" r="22" fill="#ec4899" opacity="0.8"/>
+    <text x="12" y="105" fill="#f4f4f5" font-family="sans-serif" font-size="12" font-weight="bold">Cyber Desk Pad</text>
+    <text x="12" y="125" fill="#f59e0b" font-family="sans-serif" font-size="13" font-weight="bold">$49.00</text>
+    <rect x="120" y="110" width="38" height="22" rx="6" fill="#3f3f46"/>
+    <text x="127" y="125" fill="#fff" font-size="14">+</text>
+  </g>
+
+  <g transform="translate(405, 210)">
+    <!-- Product 3 -->
+    <rect width="165" height="145" rx="10" fill="#27272a"/>
+    <rect x="12" y="12" width="141" height="75" rx="8" fill="#18181b"/>
+    <circle cx="82" cy="50" r="22" fill="#10b981" opacity="0.8"/>
+    <text x="12" y="105" fill="#f4f4f5" font-family="sans-serif" font-size="12" font-weight="bold">OLED Smart Clock</text>
+    <text x="12" y="125" fill="#f59e0b" font-family="sans-serif" font-size="13" font-weight="bold">$129.00</text>
+    <rect x="115" y="110" width="38" height="22" rx="6" fill="#3f3f46"/>
+    <text x="122" y="125" fill="#fff" font-size="14">+</text>
+  </g>
+</svg>

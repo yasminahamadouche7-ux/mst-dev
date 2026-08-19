@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synapse // Collaborative Cloud Kanban Workspace (Demo)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { background: #07090e; min-height: 100vh; display: flex; flex-direction: column; }
+    .kanban-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; width: 100%; flex: 1; }
+    .board-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 25px; }
+    .board-column { background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; min-height: 480px; }
+    .column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: 700; }
+    .task-card { background: #182033; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; margin-bottom: 12px; transition: all 0.2s ease; cursor: grab; }
+    .task-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="demo-topbar">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <a href="../index.html" class="demo-back-btn"><i class="fas fa-arrow-left"></i> Back to Mst Portfolio</a>
+      <div style="font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:#818cf8;"><i class="fas fa-cubes"></i> SYNAPSE WORKSPACE</span>
+      </div>
+    </div>
+    <div>
+      <span class="status-badge" style="margin:0;padding:4px 12px;font-size:0.78rem;">● Multi-user Sync Active</span>
+    </div>
+  </header>
+
+  <main class="kanban-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;color:#fff;">Sprint #42 — Modern Web Core</h1>
+        <p style="color:#94a3b8;font-size:0.92rem;">Interactive Agile board with live status transitions.</p>
+      </div>
+
+      <!-- Add Task Form -->
+      <form id="add-task-form" style="display:flex;gap:10px;">
+        <input type="text" id="task-name" class="form-control" placeholder="New Task Title..." required style="width:240px;">
+        <select id="task-col" class="form-control" style="width:130px;">
+          <option value="todo">Backlog</option>
+          <option value="progress">In Progress</option>
+          <option value="done">Completed</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add</button>
+      </form>
+    </div>
+
+    <div class="board-columns">
+      <!-- Col 1 -->
+      <div class="board-column">
+        <div class="column-header">
+          <span style="color:#94a3b8;"><i class="fas fa-list"></i> BACKLOG</span>
+          <span class="tech-tag" id="count-todo">0</span>
+        </div>
+        <div id="col-todo" style="flex:1;"></div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="board-column" style="border-color:rgba(99, 102, 241, 0.3);">
+        <div class="column-header">
+          <span style="color:#818cf8;"><i class="fas fa-spinner"></i> IN PROGRESS</span>
+          <span class="tech-tag" id="count-progress">0</span>
+        </div>
+        <div id="col-progress" style="flex:1;"></div>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="board-column" style="border-color:rgba(16, 185, 129, 0.3);">
+        <div class="column-header">
+          <span style="color:#10b981;"><i class="fas fa-check-circle"></i> COMPLETED</span>
+          <span class="tech-tag" id="count-done">0</span>
+        </div>
+        <div id="col-done" style="flex:1;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let tasks = [
+      { id: 1, title: 'Implement OAuth2 & Refresh Tokens', priority: 'High', col: 'todo' },
+      { id: 2, title: 'Optimize LCP & Image Preloads', priority: 'Medium', col: 'progress' },
+      { id: 3, title: 'Write Playwright E2E Test Suite', priority: 'Low', col: 'progress' },
+      { id: 4, title: 'Deploy v2.4 Microservices to AWS', priority: 'Done', col: 'done' },
+      { id: 5, title: 'Design Modern Dark/Light Theme System', priority: 'Done', col: 'done' }
+    ];
+
+    function renderBoard() {
+      const todoEl = document.getElementById('col-todo');
+      const progEl = document.getElementById('col-progress');
+      const doneEl = document.getElementById('col-done');
+
+      todoEl.innerHTML = '';
+      progEl.innerHTML = '';
+      doneEl.innerHTML = '';
+
+      let cTodo = 0, cProg = 0, cDone = 0;
+
+      tasks.forEach(task => {
+        const card = document.createElement('div');
+        card.className = 'task-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+            <strong style="color:#fff;font-size:0.95rem;">${task.title}</strong>
+            <button onclick="deleteTask(${task.id})" style="background:transparent;border:none;color:#64748b;cursor:pointer;"><i class="fas fa-times"></i></button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tech-tag" style="font-size:0.75rem;">${task.priority}</span>
+            <div style="display:flex;gap:6px;">
+              ${task.col !== 'todo' ? `<button onclick="moveTask(${task.id}, 'todo')" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:0.75rem;">◀</button>` : ''}
+              ${task.col !== 'progress' ? `<button onclick="moveTask(${task.id}, 'progress')" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:0.75rem;">⚡</button>` : ''}
+              ${task.col !== 'done' ? `<button onclick="moveTask(${task.id}, 'done')" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:0.75rem;background:#10b981;color:#fff;">✔</button>` : ''}
+            </div>
+          </div>
+        `;
+
+        if (task.col === 'todo') { todoEl.appendChild(card); cTodo++; }
+        else if (task.col === 'progress') { progEl.appendChild(card); cProg++; }
+        else { doneEl.appendChild(card); cDone++; }
+      });
+
+      document.getElementById('count-todo').textContent = cTodo;
+      document.getElementById('count-progress').textContent = cProg;
+      document.getElementById('count-done').textContent = cDone;
+    }
+
+    window.moveTask = function(id, newCol) {
+      const t = tasks.find(x => x.id === id);
+      if (t) { t.col = newCol; renderBoard(); }
+    };
+
+    window.deleteTask = function(id) {
+      tasks = tasks.filter(x => x.id !== id);
+      renderBoard();
+    };
+
+    document.getElementById('add-task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('task-name').value.trim();
+      const col = document.getElementById('task-col').value;
+      if (title) {
+        tasks.push({ id: Date.now(), title, priority: 'New', col });
+        document.getElementById('task-name').value = '';
+        renderBoard();
+      }
+    });
+
+    renderBoard();
+  </script>
+</body>
+</html>

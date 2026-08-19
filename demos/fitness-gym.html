@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Fitness Club DZ // نادي اللياقة وبناء الأجسام العصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ef4444;
+      --primary-hover: #dc2626;
+      --bg-dark: #0a0c10;
+      --bg-card: #121620;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background-color: var(--bg-dark); color: var(--text); line-height: 1.7; }
+
+    /* Top Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(239, 68, 68, 0.2); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.2s; }
+    .back-btn:hover { background: var(--primary); color: #fff; }
+    .btn-red { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 6px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .btn-red:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 60px; background: linear-gradient(rgba(10, 12, 16, 0.7), rgba(10, 12, 16, 0.95)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin-bottom: 15px; font-weight: 900; color: #fff; }
+    .hero p { max-width: 650px; margin: 0 auto 30px; color: var(--text-muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+
+    /* Pricing Plans */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .pricing-card { background: var(--bg-card); border-radius: 12px; padding: 35px 25px; text-align: center; border: 1px solid rgba(255,255,255,0.08); position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .pricing-card.featured { border-color: var(--primary); box-shadow: 0 0 30px rgba(239, 68, 68, 0.2); }
+    .price-num { font-size: 2.5rem; font-weight: 900; color: #fff; margin: 15px 0 20px; }
+    .price-features { list-style: none; margin-bottom: 25px; text-align: right; }
+    .price-features li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+    .price-features li i { color: var(--primary); }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;letter-spacing:1px;color:#fff;"><i class="fas fa-dumbbell" style="color:var(--primary);"></i> APEX GYM DZ</div>
+    <a href="#plans" class="btn-red"><i class="fas fa-bolt"></i> اشترك الآن</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:30px;color:#fca5a5;font-weight:800;font-size:0.88rem;margin-bottom:15px;">
+        🔥 قاعة رياضية متكاملة بأحدث أجهزة كوتشينغ عالمية
+      </span>
+      <h1>ابنِ جسدك المثالي<br>وتحدى حدود طاقتك</h1>
+      <p>أجهزة حديد حديثة، قاعة ملاكمة وكروس فيت، ساونا، ومدربون محترفون لمرافقتك لتحقيق أفضل لياقة.</p>
+      <a href="#plans" class="btn-red"><i class="fas fa-fire"></i> استعرض باقات الاشتراك بالدينار</a>
+    </div>
+  </section>
+
+  <!-- Pricing Plans in Algerian Dinar -->
+  <section class="container" id="plans">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.5rem;font-weight:800;color:#fff;margin-bottom:8px;">عروض وباقات الاشتراك بالدينار (دج)</h2>
+      <p style="color:var(--text-muted);">عروض حصرية بدون رسوم تسجيل إضافية مع إمكانية الدفع كاش أو بريدي موب.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Plan 1 -->
+      <div class="pricing-card">
+        <div>
+          <h3 style="font-size:1.4rem;font-weight:800;color:#fff;">اشتراك شهري (1 Month)</h3>
+          <div class="price-num">3,500 دج<small style="font-size:0.9rem;color:var(--text-muted);font-weight:normal;">/شهر</small></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> دخول يومي غير محدود للقاعة</li>
+            <li><i class="fas fa-check"></i> استخدام قاعة الأوزان والكارديو</li>
+            <li><i class="fas fa-check"></i> برنامج تمارين للمبتدئين</li>
+            <li><i class="fas fa-check"></i> دوش وخزائن مجانية</li>
+          </ul>
+        </div>
+        <button class="btn-red" style="width:100%;justify-content:center;" onclick="subPlan('اشتراك شهري', '3,500 دج')">
+          <i class="fas fa-arrow-left"></i> اختيار الباقة
+        </button>
+      </div>
+
+      <!-- Plan 2 -->
+      <div class="pricing-card featured">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:20px;">الأكثر طلباً وتوفيراً 🔥</div>
+        <div>
+          <h3 style="font-size:1.4rem;font-weight:800;color:#fff;">اشتراك 3 أشهر (3 Months)</h3>
+          <div class="price-num" style="color:var(--primary);">9,000 دج<small style="font-size:0.9rem;color:var(--text-muted);font-weight:normal;">/3 أشهر</small></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> كل ميزات الاشتراك الشهري</li>
+            <li><i class="fas fa-check"></i> حصص كروس فيت وملاكمة مجاناً</li>
+            <li><i class="fas fa-check"></i> جلسة ساونا واسترجاع أسبوعية</li>
+            <li><i class="fas fa-check"></i> نظام غذائي مخصص من أخصائي</li>
+          </ul>
+        </div>
+        <button class="btn-red" style="width:100%;justify-content:center;" onclick="subPlan('اشتراك 3 أشهر', '9,000 دج')">
+          <i class="fas fa-bolt"></i> اشترك الآن (توفير 1,500 دج)
+        </button>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="pricing-card">
+        <div>
+          <h3 style="font-size:1.4rem;font-weight:800;color:#fff;">اشتراك سنوي VIP (1 Year)</h3>
+          <div class="price-num">28,000 دج<small style="font-size:0.9rem;color:var(--text-muted);font-weight:normal;">/سنة</small></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> دخول VIP كامل طوال السنة 24/7</li>
+            <li><i class="fas fa-check"></i> مدرب شخصي خاص (Personal Trainer)</li>
+            <li><i class="fas fa-check"></i> حقيبة رياضية ومكملات غذائية هدية</li>
+            <li><i class="fas fa-check"></i> إمكانية تجميد الاشتراك 30 يوم</li>
+          </ul>
+        </div>
+        <button class="btn-red" style="width:100%;justify-content:center;" onclick="subPlan('اشتراك سنوي VIP', '28,000 دج')">
+          <i class="fas fa-crown"></i> اختيار اشتراك VIP
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 Apex Fitness Club DZ &bull; نموذج موقع رياضي تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-dumbbell" style="color:var(--primary);font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function subPlan(name, price) {
+      showToast(`💪 تم اختيار ${name} (${price})! جارٍ تحويلك للتسجيل عبر الواتساب...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/213779362580?text=${encodeURIComponent('السلام عليكم، أريد الاشتراك في نادي Apex Gym في باقة: ' + name + ' بسعر ' + price)}`, '_blank');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

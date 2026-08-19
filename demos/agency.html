@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Creative Agency DZ // وكالة التسويق وتطوير الويب الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg: #090d16;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(9, 13, 22, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(99, 102, 241, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; }
+    .back-btn:hover { background: var(--primary); }
+    .btn-indigo { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-indigo:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 20px 60px; background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.18), transparent 70%); }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .service-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; transition: all 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .service-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .service-icon { width: 56px; height: 56px; border-radius: 12px; background: rgba(99, 102, 241, 0.15); color: #818cf8; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 18px; }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;color:#fff;"><i class="fas fa-rocket" style="color:var(--primary);"></i> PULSE AGENCY DZ</div>
+    <a href="#services" class="btn-indigo"><i class="fas fa-paper-plane"></i> اطلب مشروعك الآن</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:30px;color:#a5b4fc;font-weight:800;font-size:0.88rem;margin-bottom:15px;">
+        🚀 وكالة رقمية رائدة لتطوير المشاريع وحملات السوشيال ميديا بالجزائر
+      </span>
+      <h1>نحول أفكارك الرقمية<br>إلى علامة تجارية رابحة</h1>
+      <p>تصميم مواقع وتطبيقات عصرية، إعلانات ممولة على فيسبوك وتيك توك، وتصاميم سوشيال ميديا باحترافية كاملة.</p>
+      <a href="#services" class="btn-indigo"><i class="fas fa-briefcase"></i> استكشف خدماتنا وباقات الأسعار</a>
+    </div>
+  </section>
+
+  <!-- Services in Algerian Dinar -->
+  <section class="container" id="services">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.4rem;font-weight:800;color:#fff;margin-bottom:8px;">خدماتنا الرقمية والأسعار بالدينار (دج)</h2>
+      <p style="color:var(--muted);">باقات شاملة مع تسهيلات في الدفع وضمان النتائج.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">تصميم وبرمجة المواقع</h3>
+            <span style="color:#818cf8;font-weight:900;font-size:1.2rem;">12,000 دج+</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">مواقع تعريفية ومتاجر متجاوبة، سريعة ومربوطة ببريدي موب والواتساب لزيادة المبيعات.</p>
+        </div>
+        <button class="btn-indigo" style="width:100%;justify-content:center;" onclick="hireAgency('تصميم المواقع', '12,000 دج')">اطلب موقعك الآن</button>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">إعلانات ممولة Sponsored Ads</h3>
+            <span style="color:#818cf8;font-weight:900;font-size:1.2rem;">9,500 دج<small style="font-size:0.75rem;color:var(--muted);">/شهر</small></span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">إدارة حملات فيسبوك وإنستغرام وتيك توك احترافية لاستهداف الزبائن في الـ 58 ولاية وتحقيق أعلى عائد.</p>
+        </div>
+        <button class="btn-indigo" style="width:100%;justify-content:center;" onclick="hireAgency('إدارة الإعلانات الممولة', '9,500 دج')">اطلب باقة الإعلانات</button>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div>
+          <div class="service-icon"><i class="fas fa-palette"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">الهوية البصرية واللوغو</h3>
+            <span style="color:#818cf8;font-weight:900;font-size:1.2rem;">8,000 دج</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">تصميم لوغو احترافي، ألوان وهوية كاملة، وبطاقات عمل وفيديوهات ريلز موشن غرافيك.</p>
+        </div>
+        <button class="btn-indigo" style="width:100%;justify-content:center;" onclick="hireAgency('الهوية البصرية واللوغو', '8,000 دج')">اطلب هويتك البصرية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 Pulse Creative Agency DZ &bull; نموذج موقع وكالة رقمية تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-rocket" style="color:#818cf8;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function hireAgency(serviceName, price) {
+      showToast(`🚀 تم اختيار ${serviceName} (${price})! جارٍ تحويلك للتواصل عبر الواتساب...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/213779362580?text=${encodeURIComponent('السلام عليكم، أريد طلب خدمة: ' + serviceName + ' بسعر ' + price + ' من وكالة Pulse')}`, '_blank');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

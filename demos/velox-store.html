@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velox Store DZ // متجر إلكتروني للمنتجات الفاخرة والإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #07090e; min-height: 100vh; display: flex; flex-direction: column; color: #f8fafc; line-height: 1.7; }
+    .store-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; width: 100%; flex: 1; }
+    .store-hero { background: linear-gradient(135deg, #181b28 0%, #0d121f 100%); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 16px; padding: 40px; margin-bottom: 35px; text-align: center; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+    .prod-card { background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+    .prod-card:hover { transform: translateY(-6px); border-color: #f59e0b; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+    .prod-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+    .cart-drawer { position: fixed; top: 0; left: -420px; width: 380px; height: 100vh; background: #0c101a; border-right: 1px solid rgba(255,255,255,0.1); padding: 25px; z-index: 100000; box-shadow: 10px 0 40px rgba(0,0,0,0.7); transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+    .cart-drawer.open { left: 0; }
+    .cart-items-list { flex: 1; overflow-y: auto; margin: 20px 0; }
+    .cart-item-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; right: 25px; z-index: 99999; background: #1e293b; border: 1px solid #f59e0b; color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="demo-topbar" style="padding:14px 30px;background:rgba(12,16,26,0.95);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <a href="../index.html" class="demo-back-btn" style="color:#fff;background:rgba(255,255,255,0.08);padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.88rem;"><i class="fas fa-arrow-right"></i> العودة للبورتفوليو (Mst.dev)</a>
+      <div style="font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:#f59e0b;"><i class="fas fa-gem"></i> VELOX STORE DZ</span>
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-primary btn-sm" id="open-cart-btn" onclick="toggleCart()" style="background:#f59e0b;color:#000;font-weight:800;padding:8px 18px;border-radius:8px;border:none;cursor:pointer;">
+        <i class="fas fa-shopping-cart"></i> سلة الشراء (<span id="cart-pill">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
+      <h3 style="font-size:1.2rem;color:#fff;"><i class="fas fa-shopping-bag" style="color:#f59e0b;"></i> سلة المشتريات</h3>
+      <button onclick="toggleCart()" style="background:transparent;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+    </div>
+
+    <div class="cart-items-list" id="cart-list">
+      <div style="text-align:center;color:#64748b;margin-top:60px;">سلة المشتريات فارغة حالياً</div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:16px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:1.1rem;font-weight:bold;">
+        <span>المجموع الإجمالي:</span>
+        <span id="cart-total" style="color:#10b981;">0 دج</span>
+      </div>
+      <div style="font-size:0.8rem;color:#f59e0b;margin-bottom:12px;"><i class="fas fa-shield-check"></i> الدفع عند الاستلام أو عبر تطبيق بريدي موب</div>
+      <button id="checkout-btn" class="btn btn-primary" style="width:100%;background:#f59e0b;color:#000;font-weight:800;padding:12px;border-radius:8px;border:none;cursor:pointer;" onclick="checkoutWhatsApp()">
+        <i class="fab fa-whatsapp"></i> إتمام الطلب وتأكيد الشحن
+      </button>
+    </div>
+  </aside>
+
+  <main class="store-container">
+    <div class="store-hero">
+      <h1 style="font-size:2.4rem;font-weight:900;margin-bottom:10px;color:#fff;">أرقى الساعات والإلكترونيات الذكية</h1>
+      <p style="color:#94a3b8;max-width:650px;margin:0 auto 20px;">تسوق منتجات أصلية مع ضمان سنة كاملة، توصيل لجميع الولايات والدفع عند الاستلام.</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- Item 1 -->
+      <div class="prod-card">
+        <div class="prod-emoji">⌚</div>
+        <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px;">ساعة رولكس كلاسيكية بريميوم</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:15px;">إطار ستانلس ستيل مقاوم للماء مع زجاج ياقوتي مضاد للخدش.</p>
+        <div style="font-size:1.3rem;font-weight:900;color:#f59e0b;margin-bottom:15px;">24,000 دج</div>
+        <button class="btn btn-primary btn-sm" onclick="addItem('ساعة رولكس كلاسيكية', 24000)" style="background:#f59e0b;color:#000;font-weight:800;padding:10px;border-radius:8px;border:none;cursor:pointer;">
+          <i class="fas fa-cart-plus"></i> إضافة للسلة
+        </button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="prod-card">
+        <div class="prod-emoji">🎧</div>
+        <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px;">سماعات لاسلكية ANC Pro</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:15px;">عزل ضوضاء فائق، بطارية تدوم 36 ساعة وصوت محيطي نقي.</p>
+        <div style="font-size:1.3rem;font-weight:900;color:#f59e0b;margin-bottom:15px;">7,500 دج</div>
+        <button class="btn btn-primary btn-sm" onclick="addItem('سماعات لاسلكية ANC', 7500)" style="background:#f59e0b;color:#000;font-weight:800;padding:10px;border-radius:8px;border:none;cursor:pointer;">
+          <i class="fas fa-cart-plus"></i> إضافة للسلة
+        </button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="prod-card">
+        <div class="prod-emoji">💻</div>
+        <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px;">حامل لابتوب ألمنيوم قابل للطي</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:15px;">تصميم مريح للعمود الفقري مع تبريد هوائي للابتوب والماك بوك.</p>
+        <div style="font-size:1.3rem;font-weight:900;color:#f59e0b;margin-bottom:15px;">3,800 دج</div>
+        <button class="btn btn-primary btn-sm" onclick="addItem('حامل لابتوب ألمنيوم', 3800)" style="background:#f59e0b;color:#000;font-weight:800;padding:10px;border-radius:8px;border:none;cursor:pointer;">
+          <i class="fas fa-cart-plus"></i> إضافة للسلة
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer style="text-align:center;padding:30px;color:#64748b;font-size:0.9rem;border-top:1px solid rgba(255,255,255,0.06);">
+    &copy; 2026 Velox Store DZ &bull; نموذج متجر إلكتروني تجريبي تم تطويره بواسطة <strong>Mst.dev</strong>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-shopping-bag" style="color:#f59e0b;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('open');
+    }
+
+    function addItem(name, price) {
+      cart.push({ name, price });
+      renderCart();
+      showToast(`تمت إضافة "${name}" للسلة بنجاح!`);
+    }
+
+    function renderCart() {
+      document.getElementById('cart-pill').textContent = cart.length;
+      const list = document.getElementById('cart-list');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#64748b;margin-top:60px;">سلة المشتريات فارغة حالياً</div>';
+        totalEl.textContent = '0 دج';
+        return;
+      }
+
+      let sum = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        sum += item.price;
+        return `
+          <div class="cart-item-row">
+            <div>
+              <div style="font-weight:bold;color:#fff;font-size:0.9rem;">${item.name}</div>
+              <div style="color:#f59e0b;font-size:0.85rem;">${item.price.toLocaleString()} دج</div>
+            </div>
+            <button onclick="removeItem(${idx})" style="background:none;border:none;color:#ef4444;cursor:pointer;"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `${sum.toLocaleString()} دج`;
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert('سلتك فارغة! يرجى إضافة منتجات أولاً.');
+        return;
+      }
+      const sum = cart.reduce((acc, i) => acc + i.price, 0);
+      const itemsList = cart.map(i => `• ${i.name} (${i.price.toLocaleString()} دج)`).join('\n');
+      const msg = `السلام عليكم، أود تأكيد طلبي من متجر Velox:\n\n${itemsList}\n\nالمجموع: ${sum.toLocaleString()} دج\nطريقة الدفع المفضلة: بريدي موب / الدفع عند الاستلام.`;
+      window.open(`https://wa.me/213779362580?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

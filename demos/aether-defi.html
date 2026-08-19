@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether // Web3 DeFi Portfolio &amp; Swapper (Demo)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { background: #070a12; min-height: 100vh; display: flex; flex-direction: column; }
+    .defi-container { max-width: 1100px; margin: 30px auto; padding: 0 20px; width: 100%; flex: 1; }
+    .defi-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+    @media (max-width: 860px) { .defi-grid { grid-template-columns: 1fr; } }
+    .defi-card { background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px; }
+    .crypto-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="demo-topbar">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <a href="../index.html" class="demo-back-btn"><i class="fas fa-arrow-left"></i> Back to Mst Portfolio</a>
+      <div style="font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;">
+        <span style="color:#06b6d4;"><i class="fab fa-ethereum"></i> AETHER DEFI TERMINAL</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="btn btn-primary btn-sm" id="wallet-btn"><i class="fas fa-wallet"></i> 0x7F2...9C4 (Connected)</button>
+    </div>
+  </header>
+
+  <main class="defi-container">
+    <div class="defi-grid">
+      <!-- Portfolio Overview -->
+      <div class="defi-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+          <div>
+            <div style="color:#94a3b8;font-size:0.9rem;">Total Portfolio Value</div>
+            <div id="total-val" style="font-size:2.2rem;font-weight:800;color:#fff;">$148,920.45</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refresh-market-btn"><i class="fas fa-sync-alt"></i> Fluctuate Market</button>
+        </div>
+
+        <h3 style="font-size:1.05rem;margin:25px 0 12px;color:#fff;">Live Tracked Crypto Assets:</h3>
+        <div id="assets-list">
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:1.6rem;color:#f59e0b;"><i class="fab fa-bitcoin"></i></span>
+              <div>
+                <div style="font-weight:bold;color:#fff;">Bitcoin (BTC)</div>
+                <div style="color:#94a3b8;font-size:0.85rem;">Holding: 1.25 BTC</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div id="btc-price" style="font-weight:bold;color:#fff;">$68,450.00</div>
+              <div style="color:#10b981;font-size:0.85rem;">+4.2% (24h)</div>
+            </div>
+          </div>
+
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:1.6rem;color:#38bdf8;"><i class="fab fa-ethereum"></i></span>
+              <div>
+                <div style="font-weight:bold;color:#fff;">Ethereum (ETH)</div>
+                <div style="color:#94a3b8;font-size:0.85rem;">Holding: 18.40 ETH</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div id="eth-price" style="font-weight:bold;color:#fff;">$3,520.00</div>
+              <div style="color:#10b981;font-size:0.85rem;">+6.8% (24h)</div>
+            </div>
+          </div>
+
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:1.6rem;color:#a855f7;"><i class="fas fa-coins"></i></span>
+              <div>
+                <div style="font-weight:bold;color:#fff;">Solana (SOL)</div>
+                <div style="color:#94a3b8;font-size:0.85rem;">Holding: 140.00 SOL</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div id="sol-price" style="font-weight:bold;color:#fff;">$145.00</div>
+              <div style="color:#10b981;font-size:0.85rem;">+9.1% (24h)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Swap Box -->
+      <div class="defi-card">
+        <h3 style="font-size:1.2rem;color:#fff;margin-bottom:16px;"><i class="fas fa-repeat"></i> Instant DEX Swap</h3>
+        <div style="background:#090d16;padding:16px;border-radius:10px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:0.85rem;margin-bottom:6px;">
+            <span>You Pay</span>
+            <span>Balance: <strong id="swap-eth-bal">18.40</strong> ETH</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input type="number" id="swap-amount" class="form-control" value="1.0" min="0.1" step="0.1">
+            <span style="font-weight:bold;color:#fff;font-size:1.1rem;">ETH</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin:-6px 0;position:relative;z-index:2;">
+          <span style="background:#1e293b;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:#06b6d4;">↓</span>
+        </div>
+
+        <div style="background:#090d16;padding:16px;border-radius:10px;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:0.85rem;margin-bottom:6px;">
+            <span>You Receive</span>
+            <span>Balance: <strong id="swap-usdt-bal">45,200.00</strong> USDT</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input type="text" id="swap-receive" class="form-control" value="3,520.00" readonly style="color:#10b981;font-weight:bold;">
+            <span style="font-weight:bold;color:#fff;font-size:1.1rem;">USDT</span>
+          </div>
+        </div>
+
+        <button id="execute-swap-btn" class="btn btn-primary" style="width:100%;">
+          <i class="fas fa-bolt"></i> Execute On-Chain Swap
+        </button>
+        <div id="swap-log" style="margin-top:14px;font-size:0.88rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let btc = 68450;
+    let eth = 3520;
+    let sol = 145;
+    let ethBal = 18.40;
+    let usdtBal = 45200.00;
+
+    const swapAmountInput = document.getElementById('swap-amount');
+    const swapReceiveInput = document.getElementById('swap-receive');
+
+    swapAmountInput.addEventListener('input', () => {
+      const val = parseFloat(swapAmountInput.value) || 0;
+      swapReceiveInput.value = (val * eth).toFixed(2);
+    });
+
+    document.getElementById('execute-swap-btn').addEventListener('click', () => {
+      const val = parseFloat(swapAmountInput.value) || 0;
+      if (val > ethBal) {
+        alert('Insufficient ETH balance!');
+        return;
+      }
+      ethBal -= val;
+      const gained = val * eth;
+      usdtBal += gained;
+
+      document.getElementById('swap-eth-bal').textContent = ethBal.toFixed(2);
+      document.getElementById('swap-usdt-bal').textContent = usdtBal.toLocaleString();
+      document.getElementById('swap-log').innerHTML = `
+        <div style="padding:10px;background:rgba(16,185,129,0.15);border:1px solid #10b981;color:#10b981;border-radius:6px;text-align:center;">
+          ✅ Swapped ${val} ETH for $${gained.toLocaleString()} USDT! Tx Hash: 0x9f...4e
+        </div>
+      `;
+    });
+
+    document.getElementById('refresh-market-btn').addEventListener('click', () => {
+      btc += Math.round((Math.random() - 0.48) * 900);
+      eth += Math.round((Math.random() - 0.48) * 70);
+      sol += Math.round((Math.random() - 0.48) * 8);
+
+      document.getElementById('btc-price').textContent = `$${btc.toLocaleString()}.00`;
+      document.getElementById('eth-price').textContent = `$${eth.toLocaleString()}.00`;
+      document.getElementById('sol-price').textContent = `$${sol.toLocaleString()}.00`;
+
+      const total = (1.25 * btc) + (ethBal * eth) + (140 * sol) + usdtBal;
+      document.getElementById('total-val').textContent = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      swapAmountInput.dispatchEvent(new Event('input'));
+    });
+  </script>
+</body>
+</html>

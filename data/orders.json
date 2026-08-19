@@ -1,0 +1,26 @@
+[
+  {
+    "id": 101,
+    "clientName": "Karim Benali",
+    "clientEmail": "karim.benali@company.dz",
+    "clientPhone": "+213 550 112 233",
+    "websiteType": "Restaurant & Cafe",
+    "budget": "$800 — $1,500",
+    "description": "Need a modern luxury cafe website with QR code food menu and Instagram feed integration.",
+    "imagePreview": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=300&q=80",
+    "status": "New",
+    "date": "2026-08-18 19:45"
+  },
+  {
+    "id": 102,
+    "clientName": "Dr. Sarah Mansouri",
+    "clientEmail": "sarah.mansouri@clinic.com",
+    "clientPhone": "+213 661 445 566",
+    "websiteType": "Medical / Clinic",
+    "budget": "$1,500 — $3,000",
+    "description": "Medical clinic portal with doctor schedules and patient online appointment booking system.",
+    "imagePreview": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=300&q=80",
+    "status": "In Review",
+    "date": "2026-08-18 16:20"
+  }
+]

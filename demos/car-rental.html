@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveLux Motors // كراء السيارات الفاخرة بالجزائر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --bg: #090b10;
+      --card: #121620;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* Nav */
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(9, 11, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245, 158, 11, 0.2); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.3s; }
+    .back-btn:hover { background: var(--primary); color: #000; }
+    .btn-gold { background: var(--primary); color: #000; padding: 10px 24px; border-radius: 8px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-gold:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
+
+    /* Hero */
+    .hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 20px 60px; background: linear-gradient(rgba(9, 11, 16, 0.75), rgba(9, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: 0 auto 35px; color: var(--muted); font-size: 1.15rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    .car-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: transform 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .car-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .car-img { width: 100%; height: 230px; object-fit: cover; }
+    .car-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .car-specs { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 12px 0; margin: 15px 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* Toast */
+    .toast-box { position: fixed; bottom: 25px; left: 25px; z-index: 99999; background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 14px 22px; border-radius: 10px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="../index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لمعرض المواقع (Mst.dev)</a>
+    <div style="font-size:1.3rem;font-weight:800;color:#fff;"><i class="fas fa-car-side" style="color:var(--primary);"></i> DRIVELUX DZ</div>
+    <a href="#fleet" class="btn-gold"><i class="fas fa-key"></i> احجز سيارتك الآن</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span style="display:inline-block;padding:6px 18px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:30px;color:#fbbf24;font-weight:800;font-size:0.9rem;margin-bottom:15px;">
+        🏎️ أسطول سيارات فخمة وسياحية بالجزائر العاصمة، وهران، وسطيف
+      </span>
+      <h1>عش تجربة القيادة الفاخرة<br>مع كراء السيارات VIP</h1>
+      <p>خدمة توصيل للمطار، تأمين شامل، سيارات أوتوماتيك حديثة بأسعار شفافة وبدون أي تعقيدات.</p>
+      <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+        <a href="#fleet" class="btn-gold"><i class="fas fa-car"></i> تصفح السيارات والأسعار</a>
+        <a href="https://wa.me/213779362580" target="_blank" class="back-btn" style="padding:10px 24px;"><i class="fab fa-whatsapp" style="color:#25d366;"></i> حجز فوري عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Section with Algerian Dinar Prices -->
+  <section class="container" id="fleet">
+    <div style="text-align:center;margin-bottom:45px;">
+      <h2 style="font-size:2.5rem;font-weight:800;color:#fff;margin-bottom:10px;">الأسطول المتوفر والأسعار بالدينار (دج/يوم)</h2>
+      <p style="color:var(--muted);">اختر سيارتك المفضلة واحجزها في دقائق مع خيار الدفع كاش أو بريدي موب.</p>
+    </div>
+
+    <div class="fleet-grid">
+      <!-- Car 1: Golf 8 R-Line -->
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80" alt="Golf 8 R-Line" class="car-img">
+        <div class="car-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">Golf 8 R-Line 2.0 TDI</h3>
+              <span style="color:var(--primary);font-size:1.3rem;font-weight:900;">9,500 دج<small style="font-size:0.75rem;color:var(--muted);">/يوم</small></span>
+            </div>
+            <p style="color:var(--muted);font-size:0.88rem;">سيارة ألمانية رياضية، ناقل حركة DSG، شاشة رقمية، بانوراما واقتصادية في الوقود.</p>
+            <div class="car-specs">
+              <span><i class="fas fa-gas-pump" style="color:var(--primary);"></i> ديزل</span>
+              <span><i class="fas fa-gear" style="color:var(--primary);"></i> أوتوماتيك</span>
+              <span><i class="fas fa-user-group" style="color:var(--primary);"></i> 5 مقاعد</span>
+            </div>
+          </div>
+          <button class="btn-gold" style="width:100%;justify-content:center;" onclick="bookCar('Golf 8 R-Line', '9,500 دج/يوم')">
+            <i class="fas fa-calendar-check"></i> حجز السيارة الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Car 2: Range Rover Velar -->
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Range Rover Velar" class="car-img">
+        <div class="car-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">Range Rover Velar R-Dynamic</h3>
+              <span style="color:var(--primary);font-size:1.3rem;font-weight:900;">22,000 دج<small style="font-size:0.75rem;color:var(--muted);">/يوم</small></span>
+            </div>
+            <p style="color:var(--muted);font-size:0.88rem;">فخامة استثنائية، دفع رباعي 4x4، مقاعد جلدية فاخرة بنظام تدفئة ومساج.</p>
+            <div class="car-specs">
+              <span><i class="fas fa-tachometer-alt" style="color:var(--primary);"></i> 300 HP</span>
+              <span><i class="fas fa-gear" style="color:var(--primary);"></i> أوتوماتيك</span>
+              <span><i class="fas fa-shield-alt" style="color:var(--primary);"></i> تأمين شامل</span>
+            </div>
+          </div>
+          <button class="btn-gold" style="width:100%;justify-content:center;" onclick="bookCar('Range Rover Velar', '22,000 دج/يوم')">
+            <i class="fas fa-calendar-check"></i> حجز السيارة الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Car 3: Mercedes-Benz C-Class -->
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=700&q=80" alt="Mercedes C-Class" class="car-img">
+        <div class="car-body">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="font-size:1.3rem;font-weight:800;color:#fff;">Mercedes-Benz C200 AMG</h3>
+              <span style="color:var(--primary);font-size:1.3rem;font-weight:900;">16,500 دج<small style="font-size:0.75rem;color:var(--muted);">/يوم</small></span>
+            </div>
+            <p style="color:var(--muted);font-size:0.88rem;">أناقة مرسيدس للمناسبات ورجال الأعمال، إضاءة داخلية محيطية ونظام صوتي برومستر.</p>
+            <div class="car-specs">
+              <span><i class="fas fa-star" style="color:var(--primary);"></i> AMG Line</span>
+              <span><i class="fas fa-gear" style="color:var(--primary);"></i> أوتوماتيك 9G</span>
+              <span><i class="fas fa-plane-arrival" style="color:var(--primary);"></i> توصيل للمطار</span>
+            </div>
+          </div>
+          <button class="btn-gold" style="width:100%;justify-content:center;" onclick="bookCar('Mercedes-Benz C200 AMG', '16,500 دج/يوم')">
+            <i class="fas fa-calendar-check"></i> حجز السيارة الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <footer>
+    <p>&copy; 2026 DriveLux Motors DZ &bull; نموذج موقع كراء سيارات تجريبي تم تطويره بواسطة <strong>Mst.dev</strong></p>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i class="fas fa-car" style="color:#f59e0b;font-size:1.3rem;"></i> <span>${msg}</span>`;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function bookCar(carName, price) {
+      showToast(`🚗 تم اختيار ${carName} (${price})! جارٍ تحويلك للواتساب للتأكيد...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/213779362580?text=${encodeURIComponent('السلام عليكم، أريد حجز سيارة ' + carName + ' بسعر ' + price)}`, '_blank');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
